@@ -12,7 +12,7 @@ Android 비공개 테스트에서 앱이 안정되면 시작해요. 앱이 Expo�
 
 - [ ] 유료 Apple Developer 계정 만들기
 - [ ] iOS 앱 식별자 정하고 앱 설정 추가하기
-- [ ] [EAS Build](https://docs.expo.dev/submit/ios/)로 iOS 빌드 만들기. Windows에서도 클라우드로 빌드하고 제출할 수 있어요.
+- [ ] [EAS Build](https://docs.expo.dev/build/introduction/)로 iOS 빌드 만들기. Windows에서도 클라우드로 빌드하고 [제출](https://docs.expo.dev/submit/ios/)할 수 있어요.
 
 ### 아이폰에서 다시 확인
 
