@@ -2,29 +2,34 @@
   width: 100%;
   max-width: 1240px;
   margin: 0 auto;
-  padding: 56px 16px 72px;
+  padding: 40px 16px 72px;
 }
 
+/* Nameplate: the wordmark on the left, what the app is and where to go on the right. */
 .hero {
-  max-width: 660px;
-  margin-bottom: 56px;
+  display: grid;
+  gap: 18px;
+  margin-bottom: 48px;
 }
 
 .title {
-  margin: 0 0 14px;
-  font-family: 'Black Han Sans', sans-serif;
+  margin: 0;
+  font-family: var(--gk-font-display);
   font-weight: 400;
-  font-size: clamp(72px, 17vw, 148px);
-  line-height: 0.95;
-  color: #ffb547;
+  font-size: clamp(4.5rem, 21vw, 8.5rem);
+  line-height: 0.92;
+  color: var(--gk-amber);
+}
+
+.intro {
+  max-width: 34rem;
 }
 
 .lead {
-  margin: 0 0 26px;
-  font-size: 18px;
+  margin: 0 0 24px;
+  font-size: 1.0625rem;
   line-height: 1.75;
-  color: #d9d6cf;
-  word-break: keep-all;
+  color: var(--gk-text);
 }
 
 .actions {
@@ -33,56 +38,56 @@
   gap: 10px;
 }
 
-.primary,
-.secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  padding: 0 22px;
-  font-weight: 700;
-  font-size: 15px;
-  text-decoration: none;
-}
-
-.primary {
-  color: #17120a;
-  background: #ffb547;
-}
-
-.primary:hover {
-  color: #17120a;
-  background: #ffc36b;
-  text-decoration: none;
-}
-
-.secondary {
-  color: #fff;
-  border: 1px solid #34343c;
-}
-
-.secondary:hover {
-  color: #fff;
-  background: #1e1e24;
-  text-decoration: none;
-}
-
-.primary:focus-visible,
-.secondary:focus-visible {
-  outline: 2px solid #7cc4ff;
-  outline-offset: 2px;
+.roadHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 24px;
+  margin-bottom: 18px;
 }
 
 .heading {
-  margin: 0 0 18px;
-  font-family: 'Black Han Sans', sans-serif;
+  margin: 0;
+  font-family: var(--gk-font-display);
   font-weight: 400;
-  font-size: 28px;
-  color: #fff;
+  font-size: 1.75rem;
+  line-height: 1.2;
+  color: var(--gk-heading);
+}
+
+.progress {
+  margin: 0;
+  font-size: var(--gk-text-sm);
+  color: var(--gk-muted);
+}
+
+.progress strong {
+  color: var(--gk-amber);
+  font-weight: 700;
 }
 
 .foot {
-  margin: 16px 0 0;
-  font-size: 14px;
-  color: #b8b4ac;
+  margin: 18px 0 0;
+  font-size: var(--gk-text-sm);
+  color: var(--gk-muted);
+}
+
+@media (min-width: 1040px) {
+  .page {
+    padding-top: 56px;
+  }
+
+  .hero {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: end;
+    gap: 56px;
+    margin-bottom: 64px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--gk-line);
+  }
+
+  .intro {
+    padding-bottom: 6px;
+  }
 }
