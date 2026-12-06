@@ -1,134 +1,198 @@
+/*
+ * Narrow screens and doc columns: a ruled list with a rail down the left edge.
+ * The rail is amber as far as the work has got.
+ */
 .stairs {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 6px;
+  border-top: 1px solid var(--gk-line);
 }
 
 .item {
   margin: 0;
 }
 
-.step {
+/* Beats the doc column's `li + li` spacing. */
+.stairs .item + .item {
+  margin-top: 0;
+}
+
+.stairs .step {
   display: grid;
-  grid-template-columns: 34px 1fr auto;
-  column-gap: 10px;
-  row-gap: 2px;
+  grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+  column-gap: 0.75rem;
+  row-gap: 0.15rem;
   align-items: baseline;
-  padding: 14px 16px;
-  color: #d9d6cf;
-  background: #17171c;
-  border-left: 4px solid #34343c;
+  padding: 1rem 1rem 1.05rem 0.9rem;
+  color: var(--gk-muted);
+  border-bottom: 1px solid var(--gk-line);
+  border-left: 3px solid var(--gk-line-strong);
   text-decoration: none;
   transition: background-color 120ms ease;
 }
 
 .step:hover {
-  color: #fff;
-  background: #1e1e24;
+  color: var(--gk-text);
+  background: var(--gk-surface);
   text-decoration: none;
 }
 
+.step:active {
+  background: var(--gk-surface-raised);
+}
+
 .step:focus-visible {
-  outline: 2px solid #7cc4ff;
-  outline-offset: 2px;
+  outline: 2px solid var(--gk-focus);
+  outline-offset: -2px;
 }
 
 .num {
-  font-family: 'Black Han Sans', sans-serif;
-  font-size: 22px;
+  font-family: var(--gk-font-display);
+  font-size: 1.625rem;
   line-height: 1;
-  color: #8e8a82;
+  color: var(--gk-faint);
 }
 
 .name {
   font-weight: 700;
-  font-size: 16px;
-  color: #fff;
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--gk-heading);
 }
 
 .state {
-  font-size: 13px;
-  color: #b8b4ac;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: var(--gk-text-xs);
+  line-height: 1.4;
+  color: var(--gk-faint);
+  white-space: nowrap;
+}
+
+.check {
+  flex: none;
 }
 
 .note {
   grid-column: 2 / -1;
-  font-size: 14px;
+  font-size: var(--gk-text-sm);
   line-height: 1.6;
-  color: #b8b4ac;
 }
 
-.done {
-  border-left-color: #ffb547;
+.stairs .done {
+  border-left-color: var(--gk-amber);
 }
 
-.done .num {
-  color: #ffb547;
+.done .num,
+.done .state {
+  color: var(--gk-amber);
 }
 
-.now {
-  background: #ffb547;
-  border-left-color: #fff;
+.stairs .now,
+.stairs .now:hover {
+  color: var(--gk-on-amber);
+  border-left-color: var(--gk-amber);
+  border-bottom-color: var(--gk-amber);
 }
 
-.now:hover {
-  background: #ffc36b;
+.stairs .now {
+  background: var(--gk-amber);
+}
+
+.stairs .now:hover {
+  background: var(--gk-amber-bright);
+}
+
+.stairs .now:active {
+  background: #f0a433;
+}
+
+/* The blue ring disappears on amber, so the current stage gets an ink ring instead. */
+.stairs .now:focus-visible {
+  outline: 3px solid var(--gk-on-amber);
+  outline-offset: -5px;
 }
 
 .now .num,
 .now .name,
-.now .state,
-.now .note {
-  color: #17120a;
+.now .state {
+  color: var(--gk-on-amber);
 }
 
 .now .state {
   font-weight: 700;
 }
 
-/* From tablet up it is a real staircase: each stage stands one riser taller than the last. */
-@media (min-width: 900px) {
-  .stairs {
+/* Wide pages: a real staircase. Each stage stands one riser taller than the last. */
+@media (min-width: 1040px) {
+  .rise {
     grid-template-columns: repeat(8, minmax(0, 1fr));
     align-items: end;
-    gap: 3px;
+    gap: 2px;
+    border-top: 0;
+    border-bottom: 1px solid var(--gk-line-strong);
   }
 
-  .step {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    min-height: calc(190px + var(--i) * 34px);
-    padding: 14px 12px;
-    border-left: 0;
-    border-top: 4px solid #34343c;
+  .rise .step {
+    grid-template-columns: 1fr auto;
+    align-content: start;
+    column-gap: 0.5rem;
+    row-gap: 0.5rem;
+    min-height: calc(13.5rem + var(--i) * 1.875rem);
+    padding: 0.8rem 0.85rem 1rem;
+    background: var(--gk-surface);
+    border: 0;
+    border-top: 3px solid var(--gk-line-strong);
   }
 
-  .done {
-    border-top-color: #ffb547;
+  .rise .step:hover {
+    background: var(--gk-surface-raised);
   }
 
-  .now {
-    border-top-color: #fff;
+  .rise .num {
+    grid-area: 1 / 1;
+    font-size: 2.25rem;
   }
 
-  .name {
-    font-size: 15px;
+  .rise .state {
+    grid-area: 1 / 2;
+    align-self: start;
+    padding-top: 0.2rem;
+  }
+
+  .rise .name {
+    grid-column: 1 / -1;
+    margin-top: 0.35rem;
+    font-size: 0.9375rem;
     line-height: 1.35;
-    word-break: keep-all;
   }
 
-  .note {
-    font-size: 13px;
-    line-height: 1.55;
-    word-break: keep-all;
+  .rise .note {
+    grid-column: 1 / -1;
+    font-size: var(--gk-text-xs);
+    line-height: 1.6;
   }
 
-  .state {
-    order: 3;
-    margin-top: auto;
+  .rise .done {
+    background: var(--gk-amber-deep);
+    border-top-color: var(--gk-amber);
+    color: #d8c9ab;
+  }
+
+  .rise .done:hover {
+    background: #412f11;
+  }
+
+  .rise .now {
+    background: var(--gk-amber);
+    border-top-color: var(--gk-heading);
+  }
+
+  .rise .now:hover {
+    background: var(--gk-amber-bright);
   }
 }
 
