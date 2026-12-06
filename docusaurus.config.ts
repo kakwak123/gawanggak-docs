@@ -14,24 +14,20 @@ const config: Config = {
   onBrokenLinks: 'throw',
   markdown: { hooks: { onBrokenMarkdownLinks: 'throw' } },
   i18n: { defaultLocale: 'ko', locales: ['ko'] },
-  headTags: [
-    { tagName: 'link', attributes: { rel: 'preconnect', href: 'https://fonts.googleapis.com' } },
-    { tagName: 'link', attributes: { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: 'anonymous' } },
-    {
-      tagName: 'link',
-      attributes: {
-        rel: 'stylesheet',
-        href: 'https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&display=swap',
-      },
-    },
-  ],
   presets: [
     [
       'classic',
       {
         docs: { sidebarPath: './sidebars.ts', routeBasePath: 'docs' },
         blog: false,
-        theme: { customCss: './src/css/custom.css' },
+        theme: {
+          // Fonts are bundled from OFL packages and served by this site, not fetched from Google Fonts.
+          customCss: [
+            require.resolve('@fontsource/black-han-sans/400.css'),
+            require.resolve('@fontsource-variable/noto-sans-kr/wght.css'),
+            './src/css/custom.css',
+          ],
+        },
       } satisfies Preset.Options,
     ],
   ],
