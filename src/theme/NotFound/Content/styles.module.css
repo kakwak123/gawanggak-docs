@@ -1,0 +1,33 @@
+.page {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 72px 16px 96px;
+}
+
+.code {
+  margin: 0 0 8px;
+  font-family: var(--gk-font-display);
+  font-size: clamp(4.5rem, 21vw, 8.5rem);
+  line-height: 0.92;
+  color: var(--gk-faint);
+}
+
+.title {
+  margin: 0 0 12px;
+  font-size: var(--gk-text-xl);
+  line-height: 1.35;
+  color: var(--gk-heading);
+}
+
+.text {
+  max-width: 30rem;
+  margin: 0 0 28px;
+  color: var(--gk-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
